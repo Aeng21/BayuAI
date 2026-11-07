@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAYU - AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-grid"></div>
+    
+    <div class="hud-container">
+        
+        <!-- Panels -->
+        <div id="history-panel" class="history-panel">
+            <div class="history-header">
+                <h3>COMMUNICATION LOG</h3>
+                <button id="close-history-btn" class="close-btn">&times;</button>
+            </div>
+            <div id="history-content" class="history-content"></div>
+        </div>
+        
+        <div id="memory-panel" class="history-panel memory-panel">
+            <div class="history-header">
+                <h3>DATABASE MEMORI</h3>
+                <button id="close-memory-btn" class="close-btn">&times;</button>
+            </div>
+            <div id="memory-content" class="history-content"></div>
+        </div>
+
+        <!-- Top Status Bar -->
+        <div class="status-bar">
+            <div class="system-status">
+                <span class="dot" id="connection-dot"></span>
+                <span id="system-text">SYSTEM OFFLINE</span>
+            </div>
+            <div class="time-display" id="clock">00:00:00</div>
+        </div>
+
+        <!-- Main Core Orb -->
+        <div class="core-container">
+            <div class="orb" id="orb">
+                <div class="ring ring-1"></div>
+                <div class="ring ring-2"></div>
+                <div class="ring ring-3"></div>
+                <div class="core-center"></div>
+            </div>
+            <div class="state-label" id="state-label">INITIALIZING...</div>
+        </div>
+
+        <!-- Transcript & Chat Display (Disembunyikan sesuai permintaan user) -->
+        <div class="chat-interface" style="display: none !important;">
+            <div class="transcript-box">
+                <p class="user-text" id="user-transcript">Menunggu aktivasi...</p>
+                <p class="ai-text" id="ai-response"></p>
+            </div>
+        </div>
+
+        <!-- Settings Modal (For API Key) -->
+        <div class="settings-panel" id="settings-panel">
+            <h3>Configuration Required</h3>
+            <p>Masukkan <strong>Groq API Key</strong> Anda untuk mengaktifkan kecerdasan BAYU.</p>
+            <input type="password" id="api-key-input" placeholder="gsk_...">
+            <button id="save-key-btn">Initialize System</button>
+            <a href="https://console.groq.com/keys" target="_blank" class="help-link">Dapatkan Groq API Key (Gratis & 1 Detik Jadi)</a>
+        </div>
+        
+        <button id="start-btn" class="hidden">Start Listening</button>
+
+        <!-- Secret Trigger Button (Pojok Kiri Bawah, Tak Terlihat) -->
+        <div id="secret-trigger" class="secret-trigger"></div>
+        
+        <!-- Secret Menu (Muncul setelah trigger diklik) -->
+        <div id="secret-menu" class="secret-menu hidden">
+            <button id="memory-btn" class="secret-btn">MEMORY</button>
+            <button id="reset-key-btn" class="secret-btn">RESET API KEY</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
