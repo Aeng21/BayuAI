@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets / konfigurasi lokal (JANGAN upload API key)
+.env
+*.key
+config.local.*
+secrets.*
+
+# Log & temp
+*.log
+*.tmp
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Claude Code lokal
+.claude/settings.local.json

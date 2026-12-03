@@ -231,8 +231,17 @@ class BayuHandler(http.server.SimpleHTTPRequestHandler):
             
         return super().do_GET()
 
-socketserver.TCPServer.allow_reuse_address = True
+class ThreadedServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
+    allow_reuse_address = True
+    daemon_threads = True
 
-with socketserver.TCPServer(("127.0.0.1", PORT), BayuHandler) as httpd:
+    def handle_error(self, request, client_address):
+        # Browser menutup koneksi di tengah jalan itu normal; abaikan.
+        import sys
+        if isinstance(sys.exc_info()[1], (ConnectionError, BrokenPipeError)):
+            return
+        super().handle_error(request, client_address)
+
+with ThreadedServer(("127.0.0.1", PORT), BayuHandler) as httpd:
     print(f"Sistem Pusat OS BAYU berjalan di http://127.0.0.1:{PORT}")
     httpd.serve_forever()
